@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Savoria — Fine Dining</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose">✕</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#menu" onclick="closeMobile()">Menu</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#reservation" onclick="closeMobile()">Reserve</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Savoria</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('reservation').scrollIntoView({behavior:'smooth'})">Reserve a Table</button>
+  <button class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-tag">Est. 2018 · London, UK</p>
+    <h1 class="hero-title">Where Every<br>Dish Tells<br>a <em>Story</em></h1>
+    <p class="hero-desc">Savoria is a celebration of seasonal ingredients, craft technique, and the timeless pleasure of sharing a beautiful meal.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore Menu</a>
+      <a href="#reservation" class="btn-ghost">Book a Table</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years of craft</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9</div>
+        <div class="stat-label">Guest rating</div>
+      </div>
+      <div>
+        <div class="stat-num">3×</div>
+        <div class="stat-label">Award winner</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&auto=format&fit=crop&q=80" alt="Fine dining at Savoria" class="hero-img"/>
+    <div class="hero-img-overlay"></div>
+    <div class="hero-badge">
+      <div class="hero-badge-title">Michelin Recognised</div>
+      <div class="hero-badge-sub">Fine Dining · London</div>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">Seasonal Tasting Menu</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Private Dining Available</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Curated Wine Cellar</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Chef's Table Experience</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Open Tuesday – Sunday</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Seasonal Tasting Menu</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Private Dining Available</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Curated Wine Cellar</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Chef's Table Experience</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">Open Tuesday – Sunday</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal">
+    <p class="section-label">Our Story</p>
+    <h2 class="section-title">Passion on<br>Every <em>Plate</em></h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-img-wrap reveal">
+      <img src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=700&auto=format&fit=crop&q=80" alt="Chef at work" class="about-img"/>
+      <div class="about-accent-box"></div>
+      <div class="about-year">
+        <span class="about-year-num">12</span>
+        <span class="about-year-text">Years of<br>Excellence</span>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p class="section-label">About Savoria</p>
+      <h2 class="section-title">A Table Worth <em>Remembering</em></h2>
+      <p>Savoria was born from a simple belief — that exceptional food, made with honesty and care, has the power to connect people and create memories that last a lifetime.</p>
+      <p>Our kitchen works with local farmers, artisan producers, and sustainable fisheries to bring ingredients at the peak of their season to your plate, transformed with classical technique and a modern sensibility.</p>
+      <div class="about-divider"></div>
+      <div class="about-chef">
+        <div class="chef-avatar" style="background:var(--border);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--muted);">M</div>
+        <div>
+          <div class="chef-name">Marco Laurent</div>
+          <div class="chef-title">Executive Chef & Founder</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="reveal">
+    <p class="section-label">What We Serve</p>
+    <h2 class="section-title">Our <em>Menu</em></h2>
+  </div>
+  <div class="menu-tabs reveal">
+    <button class="menu-tab active" onclick="filterMenu('starters', this)">Starters</button>
+    <button class="menu-tab" onclick="filterMenu('mains', this)">Mains</button>
+    <button class="menu-tab" onclick="filterMenu('desserts', this)">Desserts</button>
+    <button class="menu-tab" onclick="filterMenu('drinks', this)">Drinks</button>
+  </div>
+  <div class="menu-grid" id="menuGrid"></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="exp-content reveal">
+    <p class="section-label">Why Savoria</p>
+    <h2 class="section-title" style="color:var(--cream)">An Unforgettable<br><em>Experience</em></h2>
+    <div class="exp-features">
+      <div class="exp-feature">
+        <div class="exp-icon">🕯</div>
+        <div>
+          <div class="exp-feature-title">Intimate Atmosphere</div>
+          <div class="exp-feature-desc">40 covers only — every table receives our full attention and care throughout the evening.</div>
+        </div>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-icon">🌿</div>
+        <div>
+          <div class="exp-feature-title">Seasonal & Sustainable</div>
+          <div class="exp-feature-desc">Our menu changes with the seasons — what's on your plate today was growing nearby just days ago.</div>
+        </div>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-icon">🍷</div>
+        <div>
+          <div class="exp-feature-title">Curated Wine Pairing</div>
+          <div class="exp-feature-desc">Our sommelier selects wines from small, independent vineyards to complement every course perfectly.</div>
+        </div>
+      </div>
+      <div class="exp-feature">
+        <div class="exp-icon">🎉</div>
+        <div>
+          <div class="exp-feature-title">Private Events</div>
+          <div class="exp-feature-desc">Exclusive hire for birthdays, anniversaries, and corporate dinners with bespoke menus.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="exp-img-wrap">
+    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&auto=format&fit=crop&q=80" alt="Restaurant interior" class="exp-img"/>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal">
+    <p class="section-label">Guest Reviews</p>
+    <h2 class="section-title">What Our Guests <em>Say</em></h2>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"An evening at Savoria is unlike anything else in London. Every course was a revelation — the scallop starter alone was worth the journey."</p>
+      <div class="t-author">
+        <div class="t-avatar">S</div>
+        <div>
+          <div class="t-name">Sophie Harrison</div>
+          <div class="t-location">London, UK</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"We celebrated our anniversary here and the team made it truly magical. The tasting menu was perfectly paced and the wine pairing was exceptional."</p>
+      <div class="t-author">
+        <div class="t-avatar">J</div>
+        <div>
+          <div class="t-name">James & Priya Kohl</div>
+          <div class="t-location">Manchester, UK</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"I've dined across Europe and Savoria stands with the finest. Chef Marco's cooking is precise, soulful, and utterly memorable."</p>
+      <div class="t-author">
+        <div class="t-avatar">A</div>
+        <div>
+          <div class="t-name">Antoine Dubois</div>
+          <div class="t-location">Paris, France</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <div class="reveal">
+    <p class="section-label">Book Your Table</p>
+    <h2 class="section-title">Make a <em>Reservation</em></h2>
+  </div>
+  <div class="reservation-wrap">
+    <div class="res-info reveal">
+      <p>We'd love to host you. Book your table online or call us directly — our team will confirm within 2 hours.</p>
+      <div class="res-details">
+        <div class="res-detail">
+          <div class="res-detail-icon">📍</div>
+          <div>
+            <div class="res-detail-label">Location</div>
+            <div class="res-detail-val">14 Blossom Street, Shoreditch, London E1 6PL</div>
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-detail-icon">🕐</div>
+          <div>
+            <div class="res-detail-label">Hours</div>
+            <div class="res-detail-val">Tue–Sun: 12pm–3pm, 6pm–11pm</div>
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-detail-icon">📞</div>
+          <div>
+            <div class="res-detail-label">Phone</div>
+            <div class="res-detail-val">+44 20 7123 4567</div>
+          </div>
+        </div>
+        <div class="res-detail">
+          <div class="res-detail-icon">✉️</div>
+          <div>
+            <div class="res-detail-label">Email</div>
+            <div class="res-detail-val">hello@savoria.co.uk</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="res-form reveal">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Sophie" id="fname"/>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Harrison" id="lname"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@example.com" id="email"/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+44 7700 000000" id="phone"/>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Date</label>
+          <input type="date" id="date"/>
+        </div>
+        <div class="form-group">
+          <label>Time</label>
+          <select id="time">
+            <option value="">Select time</option>
+            <option>12:00 PM</option><option>12:30 PM</option>
+            <option>1:00 PM</option><option>1:30 PM</option>
+            <option>6:00 PM</option><option>6:30 PM</option>
+            <option>7:00 PM</option><option>7:30 PM</option>
+            <option>8:00 PM</option><option>8:30 PM</option>
+            <option>9:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Number of Guests</label>
+        <select id="guests">
+          <option>1 Guest</option><option>2 Guests</option>
+          <option>3 Guests</option><option>4 Guests</option>
+          <option>5 Guests</option><option>6+ Guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Special Requests (Optional)</label>
+        <textarea placeholder="Dietary requirements, allergies, special occasions..." id="notes"></textarea>
+      </div>
+      <button class="form-submit" onclick="submitReservation()">Confirm Reservation</button>
+      <p class="form-note">We'll confirm your booking within 2 hours</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Savoria</div>
+      <p class="footer-brand-desc">Fine dining in the heart of London. Seasonal menus, craft technique, and memories that last.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navigate</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#reservation">Reserve</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Visit</div>
+      <ul class="footer-links">
+        <li><a href="#">14 Blossom Street</a></li>
+        <li><a href="#">Shoreditch, London</a></li>
+        <li><a href="#">Tue–Sun</a></li>
+        <li><a href="#">12pm – 11pm</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+442071234567">+44 20 7123 4567</a></li>
+        <li><a href="mailto:hello@savoria.co.uk">hello@savoria.co.uk</a></li>
+        <li><a href="#">Private Events</a></li>
+        <li><a href="#">Press Enquiries</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2024 Savoria Restaurant. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#" class="footer-social">f</a>
+      <a href="#" class="footer-social">in</a>
+      <a href="#" class="footer-social">ig</a>
+      <a href="#" class="footer-social">tw</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+<script src="js/main.js"></script>
+</body>
+</html>
