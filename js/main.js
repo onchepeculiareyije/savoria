@@ -70,15 +70,57 @@
 
   // RESERVATION
   function submitReservation() {
-    const fname = document.getElementById('fname').value;
-    const email = document.getElementById('email').value;
-    const date = document.getElementById('date').value;
-    const time = document.getElementById('time').value;
-    if (!fname || !email || !date || !time) {
+    const fname  = document.getElementById('fname').value.trim();
+    const lname  = document.getElementById('lname').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    const phone  = document.getElementById('phone').value.trim();
+    const date   = document.getElementById('date').value;
+    const time   = document.getElementById('time').value;
+    const guests = document.getElementById('guests').value;
+    const notes  = document.getElementById('notes').value;
+
+    if (!fname || !email || !phone || !date || !time) {
       showToast('Please fill in all required fields.');
       return;
     }
-    showToast(`Thank you, ${fname}! Your reservation request has been sent. We'll confirm within 2 hours.`);
+
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    fetch('https://formspree.io/f/mlgznjvq', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name:   fname + ' ' + lname,
+        email:  email,
+        phone:  phone,
+        date:   date,
+        time:   time,
+        guests: guests,
+        notes:  notes
+      })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) {
+        showToast('✅ Reservation sent! We will confirm within 2 hours.');
+        document.getElementById('fname').value = '';
+        document.getElementById('lname').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('date').value  = '';
+        document.getElementById('time').value  = '';
+        document.getElementById('notes').value = '';
+      } else {
+        showToast('Something went wrong. Please call us directly.');
+      }
+    })
+    .catch(() => showToast('Something went wrong. Please call us directly.'))
+    .finally(() => {
+      btn.textContent = 'Confirm Reservation';
+      btn.disabled = false;
+    });
   }
 
   function showToast(msg) {
