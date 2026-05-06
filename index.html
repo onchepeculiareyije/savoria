@@ -5,8 +5,471 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Savoria — Fine Dining</title>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css">
-  
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --cream: #F7F3EE;
+      --warm-white: #FDFAF6;
+      --charcoal: #1C1C1A;
+      --muted: #6B6560;
+      --accent: #B8935A;
+      --accent-light: #D4AF80;
+      --border: #E5DED5;
+      --section-pad: clamp(60px, 10vw, 120px);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--warm-white);
+      color: var(--charcoal);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 24px 6vw;
+      transition: background 0.4s, padding 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: rgba(253,250,246,0.95);
+      backdrop-filter: blur(12px);
+      padding: 16px 6vw;
+      box-shadow: 0 1px 0 var(--border);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 600; letter-spacing: 0.04em;
+      color: var(--charcoal); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--charcoal);
+      text-decoration: none; opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+    .nav-cta {
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; background: var(--charcoal);
+      color: var(--warm-white); border: none; cursor: pointer;
+      padding: 12px 24px; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--accent); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+    .hamburger span { width: 24px; height: 1.5px; background: var(--charcoal); display: block; transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100svh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: clamp(40px,8vw,100px) clamp(20px,5vw,60px) clamp(40px,8vw,100px) 6vw;
+    }
+    .hero-tag {
+      font-size: 0.75rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 24px;
+      opacity: 0; animation: fadeUp 0.8s 0.2s forwards;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 6rem);
+      font-weight: 300; line-height: 1.05;
+      color: var(--charcoal);
+      opacity: 0; animation: fadeUp 0.8s 0.4s forwards;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-desc {
+      margin-top: 28px; max-width: 420px;
+      font-size: 1rem; line-height: 1.75; color: var(--muted); font-weight: 300;
+      opacity: 0; animation: fadeUp 0.8s 0.6s forwards;
+    }
+    .hero-actions {
+      margin-top: 44px; display: flex; gap: 16px; align-items: center;
+      opacity: 0; animation: fadeUp 0.8s 0.8s forwards;
+    }
+    .btn-primary {
+      padding: 16px 36px; background: var(--charcoal); color: var(--warm-white);
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.12em;
+      text-transform: uppercase; border: none; cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+    .btn-ghost {
+      padding: 16px 36px; background: transparent;
+      color: var(--charcoal); font-size: 0.82rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      border: 1px solid var(--border); cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--charcoal); }
+    .hero-stats {
+      margin-top: 60px; display: flex; gap: 40px;
+      opacity: 0; animation: fadeUp 0.8s 1s forwards;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--charcoal);
+    }
+    .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; }
+
+    .hero-right {
+      position: relative; overflow: hidden;
+      opacity: 0; animation: fadeIn 1.2s 0.3s forwards;
+    }
+    .hero-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.05);
+      animation: zoomOut 8s 0.3s forwards ease-out;
+    }
+    .hero-img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(247,243,238,0.15) 0%, transparent 60%);
+    }
+    .hero-badge {
+      position: absolute; bottom: 40px; left: -20px;
+      background: var(--warm-white); padding: 20px 28px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.1);
+      opacity: 0; animation: fadeUp 0.8s 1.2s forwards;
+    }
+    .hero-badge-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400; color: var(--charcoal);
+    }
+    .hero-badge-sub { font-size: 0.75rem; color: var(--accent); margin-top: 4px; }
+    .stars { color: var(--accent); font-size: 0.9rem; margin-top: 6px; letter-spacing: 2px; }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      background: var(--charcoal); color: var(--cream);
+      padding: 18px 0; overflow: hidden;
+    }
+    .marquee-track {
+      display: flex; gap: 0; white-space: nowrap;
+      animation: marquee 20s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem; font-style: italic; font-weight: 300;
+      padding: 0 40px; opacity: 0.8;
+    }
+    .marquee-dot { color: var(--accent); padding: 0 8px; }
+
+    /* ── SECTION BASE ── */
+    section { padding: var(--section-pad) 6vw; }
+    .section-label {
+      font-size: 0.72rem; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 300; line-height: 1.15;
+    }
+    .section-title em { font-style: italic; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--cream); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 100px); align-items: center;
+      margin-top: 60px;
+    }
+    .about-img-wrap { position: relative; }
+    .about-img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      display: block;
+    }
+    .about-accent-box {
+      position: absolute; bottom: -24px; right: -24px;
+      width: 160px; height: 160px;
+      background: var(--accent); opacity: 0.15;
+      z-index: 0;
+    }
+    .about-year {
+      position: absolute; top: 28px; right: -20px;
+      background: var(--charcoal); color: var(--cream);
+      padding: 20px 16px; text-align: center;
+    }
+    .about-year-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; display: block;
+    }
+    .about-year-text { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.7; }
+    .about-text p {
+      font-size: 1rem; line-height: 1.85; color: var(--muted);
+      font-weight: 300; margin-top: 20px;
+    }
+    .about-text p:first-of-type { margin-top: 32px; }
+    .about-divider {
+      width: 48px; height: 1px; background: var(--accent);
+      margin: 32px 0;
+    }
+    .about-chef { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+    .chef-avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--border);
+    }
+    .chef-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400;
+    }
+    .chef-title { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.08em; }
+
+    /* ── MENU ── */
+    #menu { background: var(--warm-white); }
+    .menu-tabs {
+      display: flex; gap: 8px; margin-top: 44px; flex-wrap: wrap;
+    }
+    .menu-tab {
+      padding: 10px 24px; background: transparent;
+      border: 1px solid var(--border); cursor: pointer;
+      font-size: 0.8rem; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--muted);
+      transition: all 0.2s;
+    }
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--charcoal); color: var(--warm-white);
+      border-color: var(--charcoal);
+    }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1px; background: var(--border);
+      margin-top: 44px; border: 1px solid var(--border);
+    }
+    .menu-item {
+      background: var(--warm-white); padding: 32px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .menu-item:hover { background: var(--cream); }
+    .menu-item-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .menu-item-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 400; flex: 1; padding-right: 16px;
+    }
+    .menu-item-price {
+      font-size: 0.9rem; font-weight: 500;
+      color: var(--accent); white-space: nowrap;
+    }
+    .menu-item-desc { font-size: 0.85rem; line-height: 1.65; color: var(--muted); font-weight: 300; }
+    .menu-item-tag {
+      display: inline-block; font-size: 0.65rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--accent-light); padding: 3px 10px;
+      align-self: flex-start;
+    }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      background: var(--charcoal); color: var(--cream);
+      display: grid; grid-template-columns: 1fr 1fr;
+      padding: 0; min-height: 60vh;
+    }
+    .exp-content {
+      padding: clamp(50px, 8vw, 100px) 6vw;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .exp-content .section-label { color: var(--accent-light); }
+    .exp-content .section-title { color: var(--cream); }
+    .exp-features { margin-top: 48px; display: flex; flex-direction: column; gap: 28px; }
+    .exp-feature { display: flex; gap: 20px; align-items: flex-start; }
+    .exp-icon {
+      width: 40px; height: 40px; min-width: 40px;
+      border: 1px solid rgba(184,147,90,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--accent-light);
+    }
+    .exp-feature-title { font-size: 0.95rem; font-weight: 500; margin-bottom: 6px; }
+    .exp-feature-desc { font-size: 0.85rem; color: rgba(247,243,238,0.55); line-height: 1.65; font-weight: 300; }
+    .exp-img-wrap { position: relative; overflow: hidden; }
+    .exp-img { width: 100%; height: 100%; object-fit: cover; opacity: 0.85; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--cream); }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px; margin-top: 56px;
+    }
+    .testimonial-card {
+      background: var(--warm-white); padding: 36px;
+      border: 1px solid var(--border);
+      transition: box-shadow 0.3s;
+    }
+    .testimonial-card:hover { box-shadow: 0 8px 40px rgba(0,0,0,0.06); }
+    .t-stars { color: var(--accent); font-size: 0.85rem; letter-spacing: 3px; margin-bottom: 20px; }
+    .t-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-style: italic; font-weight: 300;
+      line-height: 1.7; color: var(--charcoal);
+    }
+    .t-author { margin-top: 24px; display: flex; align-items: center; gap: 14px; }
+    .t-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; background: var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+      color: var(--muted); border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .t-name { font-size: 0.85rem; font-weight: 500; }
+    .t-location { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+    /* ── RESERVATION ── */
+    #reservation { background: var(--warm-white); }
+    .reservation-wrap {
+      display: grid; grid-template-columns: 1fr 1.2fr;
+      gap: clamp(40px, 6vw, 80px); margin-top: 60px; align-items: start;
+    }
+    .res-info { }
+    .res-info p { font-size: 0.95rem; line-height: 1.8; color: var(--muted); font-weight: 300; margin-top: 20px; }
+    .res-details { margin-top: 36px; display: flex; flex-direction: column; gap: 20px; }
+    .res-detail { display: flex; gap: 16px; align-items: flex-start; }
+    .res-detail-icon { font-size: 1rem; margin-top: 2px; min-width: 20px; }
+    .res-detail-label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 3px; }
+    .res-detail-val { font-size: 0.9rem; color: var(--charcoal); }
+    .res-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+    .form-group input, .form-group select, .form-group textarea {
+      padding: 14px 16px; border: 1px solid var(--border);
+      background: var(--cream); color: var(--charcoal);
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.2s;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--charcoal);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit {
+      padding: 18px; background: var(--charcoal); color: var(--warm-white);
+      border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+      font-size: 0.82rem; font-weight: 500; letter-spacing: 0.15em;
+      text-transform: uppercase; transition: background 0.25s;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: var(--accent); }
+    .form-note { font-size: 0.75rem; color: var(--muted); text-align: center; margin-top: 4px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--charcoal); color: var(--cream);
+      padding: 60px 6vw 32px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 40px; padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; margin-bottom: 16px;
+    }
+    .footer-brand-desc { font-size: 0.85rem; color: rgba(247,243,238,0.5); line-height: 1.75; font-weight: 300; }
+    .footer-col-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-light); margin-bottom: 20px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { font-size: 0.85rem; color: rgba(247,243,238,0.55); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--cream); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 28px; flex-wrap: wrap; gap: 12px;
+    }
+    .footer-copy { font-size: 0.78rem; color: rgba(247,243,238,0.35); }
+    .footer-socials { display: flex; gap: 16px; }
+    .footer-social {
+      width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(247,243,238,0.5); font-size: 0.8rem;
+      text-decoration: none; transition: all 0.2s;
+    }
+    .footer-social:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes zoomOut {
+      from { transform: scale(1.05); } to { transform: scale(1); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); } to { transform: translateX(-50%); }
+    }
+
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE NAV ── */
+    .mobile-menu {
+      display: none; position: fixed; inset: 0; z-index: 200;
+      background: var(--warm-white); flex-direction: column;
+      align-items: center; justify-content: center; gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 300; color: var(--charcoal);
+      text-decoration: none;
+    }
+    .mobile-close {
+      position: absolute; top: 24px; right: 6vw;
+      background: none; border: none; font-size: 1.5rem;
+      cursor: pointer; color: var(--charcoal);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-right { height: 50vw; min-height: 300px; }
+      .hero-badge { left: 16px; bottom: 16px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-wrap { max-width: 500px; }
+      .about-accent-box, .about-year { display: none; }
+      #experience { grid-template-columns: 1fr; }
+      .exp-img-wrap { height: 300px; }
+      .reservation-wrap { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 540px) {
+      .footer-top { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--charcoal); color: var(--cream);
+      padding: 14px 28px; font-size: 0.85rem; letter-spacing: 0.05em;
+      opacity: 0; transition: all 0.4s; z-index: 999; white-space: nowrap;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
 </head>
 <body>
 
@@ -362,6 +825,142 @@
 </footer>
 
 <div class="toast" id="toast"></div>
-<script src="js/main.js"></script>
+
+<script>
+  // NAV SCROLL
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // MOBILE MENU
+  document.getElementById('hamburger').addEventListener('click', () => {
+    document.getElementById('mobileMenu').classList.add('open');
+  });
+  document.getElementById('mobileClose').addEventListener('click', closeMobile);
+  function closeMobile() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // MENU DATA
+  const menuData = {
+    starters: [
+      { name: 'Seared Orkney Scallops', price: '£18', desc: 'Cauliflower purée, crispy capers, brown butter, micro herbs', tag: 'Chef\'s Favourite' },
+      { name: 'Heritage Beetroot Salad', price: '£14', desc: 'Whipped goat\'s cheese, candied walnuts, aged balsamic', tag: 'Vegetarian' },
+      { name: 'Duck Liver Parfait', price: '£16', desc: 'Brioche toast, Sauternes jelly, pickled cornichons', tag: 'Signature' },
+      { name: 'Burrata & Heirloom Tomato', price: '£15', desc: 'Basil oil, flaked sea salt, sourdough crisp', tag: 'Seasonal' },
+    ],
+    mains: [
+      { name: 'Aged Côte de Bœuf', price: '£48', desc: '28-day dry aged, truffle pomme purée, roasted bone marrow jus', tag: 'For Two' },
+      { name: 'Pan-Roasted Halibut', price: '£36', desc: 'Saffron velouté, samphire, heritage potatoes, sea herbs', tag: 'Sustainable' },
+      { name: 'Wild Mushroom Risotto', price: '£28', desc: 'Porcini, truffle oil, aged Parmesan, crispy sage', tag: 'Vegetarian' },
+      { name: 'Lamb Rack Provençal', price: '£42', desc: 'Herb crust, ratatouille, lavender jus, roasted garlic', tag: 'Signature' },
+    ],
+    desserts: [
+      { name: 'Valrhona Chocolate Fondant', price: '£12', desc: 'Salted caramel ice cream, hazelnut praline', tag: 'Best Seller' },
+      { name: 'Seasonal Fruit Pavlova', price: '£11', desc: 'Chantilly cream, passion fruit curd, fresh berries', tag: 'Gluten Free' },
+      { name: 'Crème Brûlée', price: '£10', desc: 'Classic Madagascan vanilla, tuile biscuit', tag: 'Classic' },
+      { name: 'Cheese Board Selection', price: '£16', desc: 'Five British & French cheeses, house chutney, artisan crackers', tag: 'For Sharing' },
+    ],
+    drinks: [
+      { name: 'Sommelier Wine Flight', price: '£45', desc: 'Four curated wines paired to your menu — selected daily', tag: 'Recommended' },
+      { name: 'Signature Cocktails', price: '£14', desc: 'Ask your server for our seasonal cocktail menu', tag: 'Seasonal' },
+      { name: 'Craft Mocktails', price: '£9', desc: 'Botanically inspired, zero-alcohol creations', tag: 'Alcohol Free' },
+      { name: 'Artisan Coffee & Tea', price: '£5', desc: 'Single-origin espresso, loose leaf teas, oat milk available', tag: '' },
+    ],
+  };
+
+  function filterMenu(category, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    const grid = document.getElementById('menuGrid');
+    grid.style.opacity = '0';
+    setTimeout(() => {
+      grid.innerHTML = menuData[category].map(item => `
+        <div class="menu-item">
+          <div class="menu-item-top">
+            <div class="menu-item-name">${item.name}</div>
+            <div class="menu-item-price">${item.price}</div>
+          </div>
+          <div class="menu-item-desc">${item.desc}</div>
+          ${item.tag ? `<div class="menu-item-tag">${item.tag}</div>` : ''}
+        </div>
+      `).join('');
+      grid.style.opacity = '1';
+    }, 200);
+  }
+  filterMenu('starters', document.querySelector('.menu-tab'));
+
+  // RESERVATION
+  function submitReservation() {
+    const fname  = document.getElementById('fname').value.trim();
+    const lname  = document.getElementById('lname').value.trim();
+    const email  = document.getElementById('email').value.trim();
+    const phone  = document.getElementById('phone').value.trim();
+    const date   = document.getElementById('date').value;
+    const time   = document.getElementById('time').value;
+    const guests = document.getElementById('guests').value;
+    const notes  = document.getElementById('notes').value;
+
+    if (!fname || !email || !phone || !date || !time) {
+      showToast('Please fill in all required fields.');
+      return;
+    }
+
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    fetch('https://formspree.io/f/mlgznjvq', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name:   fname + ' ' + lname,
+        email:  email,
+        phone:  phone,
+        date:   date,
+        time:   time,
+        guests: guests,
+        notes:  notes
+      })
+    })
+    .then(r => r.json())
+    .then(data => {
+      if (data.ok) {
+        showToast('✅ Reservation sent! We will confirm within 2 hours.');
+        document.getElementById('fname').value = '';
+        document.getElementById('lname').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('phone').value = '';
+        document.getElementById('date').value  = '';
+        document.getElementById('time').value  = '';
+        document.getElementById('notes').value = '';
+      } else {
+        showToast('Something went wrong. Please call us directly.');
+      }
+    })
+    .catch(() => showToast('Something went wrong. Please call us directly.'))
+    .finally(() => {
+      btn.textContent = 'Confirm Reservation';
+      btn.disabled = false;
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+
+  // SET MIN DATE
+  document.getElementById('date').min = new Date().toISOString().split('T')[0];
+</script>
 </body>
 </html>
